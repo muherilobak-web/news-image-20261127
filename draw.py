@@ -433,7 +433,9 @@ def main():
     d.text((512, 1021), "Sources: Reuters, AP, BBC, Electoral Commission NZ, TSA — 27 Nov 2026",
            font=serif(13), fill=INK, anchor="mb")
 
-    out = os.path.join(HERE, "entry.png")
+    out_dir = (os.environ.get("MAKEFUN_OUTPUT_DIR")
+               or os.environ.get("OUTPUT_DIR") or HERE)
+    out = os.path.join(out_dir, "entry.png")
     img.save(out, format="PNG")
     print("saved", out, img.size)
 

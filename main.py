@@ -16,11 +16,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def main():
     draw_py = os.path.join(HERE, "draw.py")
     subprocess.run([sys.executable, draw_py], check=True)
-    src = os.path.join(HERE, "entry.png")
-    out_dir = os.environ.get("OUTPUT_DIR") or "/output"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.environ.get("OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     dst = os.path.join(out_dir, "entry.png")
-    shutil.copyfile(src, dst)
+    src = os.path.join(out_dir, "entry.png")
+    if os.path.abspath(src) != os.path.abspath(dst):
+        shutil.copyfile(src, dst)
     print("copied", src, "->", dst)
 
 
